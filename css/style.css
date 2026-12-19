@@ -1,0 +1,73 @@
+:root {
+  --cyan: #92f6e4;
+  --ivory: #f2f5ed;
+  --ink: #06181e;
+  --ease: cubic-bezier(.2, .75, .18, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: "Manrope", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+.site-header {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 50%;
+  width: min(calc(100% - 80px), 1440px);
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateX(-50%);
+}
+.brand { display: flex; align-items: center; gap: 12px; font: 600 21px "Cormorant Garamond", serif; letter-spacing: .08em; }
+.brand-orbit { position: relative; display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid rgba(146,246,228,.72); border-radius: 50%; }
+.brand-orbit:before, .brand-orbit:after { content: ""; position: absolute; width: 12px; height: 25px; border: 1px solid var(--cyan); border-radius: 50%; }
+.brand-orbit:before { transform: rotate(58deg); }
+.brand-orbit:after { transform: rotate(-58deg); opacity: .55; }
+.brand-orbit span { width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px 3px var(--cyan); }
+.sound-toggle { display: flex; align-items: center; gap: 10px; border: 0; background: none; color: rgba(242,245,237,.72); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
+.sound-bars { display: flex; align-items: center; gap: 2px; height: 12px; }
+.sound-bars i { display: block; width: 2px; height: 5px; background: var(--cyan); }
+.sound-bars i:nth-child(2) { height: 10px; }
+.sound-toggle[aria-pressed="true"] .sound-bars i { animation: bars .8s ease-in-out infinite alternate; }
+.sound-toggle[aria-pressed="true"] .sound-bars i:nth-child(2) { animation-delay: .18s; }
+@keyframes bars { from { height: 3px; } to { height: 12px; } }
+
+.hero { position: relative; height: 100svh; min-height: 680px; isolation: isolate; overflow: hidden; }
+.hero-video { position: absolute; z-index: -3; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.78) contrast(1.12) brightness(.72); }
+.hero-shade { position: absolute; z-index: -2; inset: 0; background: radial-gradient(ellipse at 52% 42%, rgba(146,246,228,.12), transparent 32%), linear-gradient(90deg, rgba(2,15,18,.45), transparent 55%), linear-gradient(180deg, transparent 55%, rgba(3,11,17,.72)); }
+.particle-field { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-content { position: relative; width: min(calc(100% - 80px), 1440px); margin: 0 auto; padding-top: clamp(165px, 24vh, 235px); }
+.eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--cyan); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+.eyebrow span { width: 31px; height: 1px; background: var(--cyan); box-shadow: 0 0 12px rgba(146,246,228,.8); }
+h1 { max-width: 680px; margin: 35px 0 25px; font: 500 clamp(90px, 13vw, 190px)/.72 "Cormorant Garamond", serif; letter-spacing: -.07em; transform: translateX(-7px); }
+h1 span, h1 em { display: block; }
+h1 em { padding-left: 31%; color: var(--cyan); font-size: .72em; font-weight: 400; line-height: .8; }
+.intro { max-width: 360px; margin: 0 0 34px; color: rgba(242,245,237,.76); font-size: 15px; line-height: 1.75; }
+.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 28px; min-width: 184px; padding: 14px 15px 14px 19px; border-radius: 2px; background: var(--cyan); color: #062027; box-shadow: 0 0 26px rgba(146,246,228,.18); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+.button span { font-size: 18px; }
+
+.manifesto { min-height: 70vh; display: grid; align-content: center; width: min(calc(100% - 80px), 1440px); margin: 0 auto; padding: 100px 0; }
+.manifesto h2 { margin: 35px 0 0; font: 500 clamp(54px, 7vw, 112px)/.9 "Cormorant Garamond", serif; letter-spacing: -.055em; }
+.manifesto h2 em { display: block; padding-left: 12%; color: rgba(242,245,237,.32); font-weight: 400; }
+
+@media (max-width: 620px) {
+  .site-header, .hero-content, .manifesto { width: calc(100% - 40px); }
+  .site-header { height: 76px; }
+  .brand { font-size: 19px; }
+  .hero { min-height: 680px; }
+  .hero-content { padding-top: 145px; }
+  h1 { font-size: 23vw; }
+  .intro { max-width: 280px; font-size: 13px; }
+  .manifesto h2 { font-size: 19vw; }
+}

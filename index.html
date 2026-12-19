@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b22">
+  <title>Aetheris — Enter the Living Spiral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Aetheris home">
+      <span class="brand-orbit"><span></span></span>
+      <span>Aetheris</span>
+    </a>
+    <button class="sound-toggle" type="button" aria-label="Toggle ambient sound" aria-pressed="false">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="sound-label">Sound off</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto">
+        <source src="public/aetheris-spiral.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div>
+      <canvas id="particleField" class="particle-field" aria-hidden="true"></canvas>
+
+      <div class="hero-content">
+        <p class="eyebrow"><span></span>Field note 01 / A living world</p>
+        <h1 id="hero-title"><span>Enter</span><em>the</em><span>Spiral</span></h1>
+        <p class="intro">Some places do not ask to be conquered. They ask to be entered slowly, until the world begins to breathe at your own pace.</p>
+        <a class="button" href="#manifesto">Enter the spiral <span>↘</span></a>
+      </div>
+    </section>
+
+    <section class="manifesto" id="manifesto">
+      <p class="eyebrow"><span></span>The first threshold</p>
+      <h2>A forest is not a place.<br><em>It is a way of listening.</em></h2>
+    </section>
+  </main>
+
+  <audio id="ambientAudio" loop preload="none">
+    <source src="public/aetheris-ambient.mp3" type="audio/mpeg">
+  </audio>
+  <script src="js/app.js"></script>
+</body>
+</html>
